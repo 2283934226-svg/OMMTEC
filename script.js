@@ -12,6 +12,49 @@ document.querySelectorAll('nav a').forEach(link => link.addEventListener('click'
 const hero = document.querySelector('.hero');
 const readout = document.querySelector('.cursor-readout');
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const brandFilm = document.querySelector('.brand-film');
+if (brandFilm) {
+  const film = brandFilm.querySelector('video');
+  const toggle = brandFilm.querySelector('.brand-film-toggle');
+  let loaded = false;
+  let inView = false;
+  let pausedByUser = reduceMotion;
+  film.muted = true;
+  film.defaultMuted = true;
+  film.volume = 0;
+  if (reduceMotion) film.removeAttribute('autoplay');
+  const syncFilm = () => {
+    toggle.textContent = film.paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', `${film.paused ? 'Play' : 'Pause'} laboratory identity video`);
+  };
+  const playFilm = () => {
+    if (!loaded) {
+      const source = film.querySelector('source');
+      source.src = source.dataset.src;
+      film.load();
+      loaded = true;
+    }
+    film.muted = true;
+    film.play().catch(syncFilm);
+  };
+  const updateFilm = () => {
+    if (inView && !document.hidden && !pausedByUser) playFilm();
+    else film.pause();
+  };
+  toggle.addEventListener('click', () => {
+    pausedByUser = !film.paused;
+    if (pausedByUser) film.pause(); else playFilm();
+  });
+  ['play', 'pause', 'error'].forEach(event => film.addEventListener(event, syncFilm));
+  document.addEventListener('visibilitychange', updateFilm);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      inView = entries[0].isIntersecting;
+      updateFilm();
+    }, { threshold: .15 }).observe(film);
+  } else { inView = true; updateFilm(); }
+  syncFilm();
+}
 if (!reduceMotion && hero && readout) {
   hero.addEventListener('pointermove', event => {
     const box = hero.getBoundingClientRect();

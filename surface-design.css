@@ -43,6 +43,58 @@ main#top > * {
   letter-spacing: .08em;
 }
 
+/* A quiet, inline identity film: the artwork retains its original white ground. */
+.about-copy .brand-film { width: 100%; max-width: 560px; margin: 32px 0 0; }
+.brand-film-frame {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 32px rgba(30, 42, 72, .07);
+}
+.brand-film video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  background: #fff;
+}
+.brand-film-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  min-height: 36px;
+  padding: 5px 13px;
+  border: 1px solid rgba(28, 43, 69, .18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .94);
+  color: #28354c;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+.brand-film-toggle:hover { border-color: #5368bf; background: #f2f5fc; }
+.brand-film-toggle:focus-visible { outline: 2px solid #5368bf; outline-offset: 3px; }
+.brand-film figcaption {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+  margin-top: 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+.brand-film figcaption span { font-family: "Songti SC", "SimSun", serif; font-size: 12px; font-style: italic; }
+html[data-theme="dark"] .brand-film-frame { border-color: rgba(189, 206, 239, .24); box-shadow: 0 12px 32px rgba(0,0,0,.18); }
+@media (max-width: 720px) {
+  .about-copy .brand-film { margin-top: 26px; }
+  .brand-film-frame { border-radius: 12px; }
+  .brand-film-toggle { right: 8px; bottom: 8px; }
+}
+
 .zh-note {
   display: inline-block;
   margin-left: .75em;
