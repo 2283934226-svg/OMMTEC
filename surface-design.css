@@ -222,6 +222,19 @@ main#top > * {
   line-height: 1.55;
 }
 
+.news-certificate {
+  display: inline-block;
+  margin-left: .5em;
+  color: var(--accent);
+  font-size: 13px;
+  line-height: 1.6;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+.news-certificate:hover { color: var(--ink); }
+.news-certificate:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+
 @media (max-width: 720px) {
   .news h2 { margin-bottom: 35px; }
   .news-timeline { padding-left: 46px; }
