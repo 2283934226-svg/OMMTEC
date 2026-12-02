@@ -1,0 +1,33 @@
+#water-treatment { --water-accent: #a4ded3; animation-delay: .3s; }
+html[data-theme="light"] #water-treatment { --water-accent: #226b63; }
+#water-treatment h2 small { display: block; margin-top: 10px; font: italic .875rem/1.6 "Songti SC", "SimSun", serif; color: var(--muted); letter-spacing: .08em; }
+#water-treatment h3 { font-size: clamp(1.25rem, 2.4vw, 1.65rem); font-weight: 400; line-height: 1.35; }
+.water-overview { margin: 32px 0 42px; }
+.water-overview > a { display: block; background: #e6ebed; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.water-overview img { display: block; width: 100%; height: auto; }
+.water-overview figcaption { max-width: 820px; margin-top: 16px; color: var(--muted); font-size: .875rem; line-height: 1.75; }
+.water-overview figcaption strong { display: block; margin-bottom: 7px; color: var(--ink); font-weight: 400; font-size: 1.0625rem; }
+.water-process-head p { max-width: 720px; margin-top: 10px; color: var(--muted); font-size: .875rem; line-height: 1.7; }
+.water-process { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 26px; margin: 24px 0 42px; padding: 0; list-style: none; counter-reset: water-stage; }
+.water-process li { padding: 22px 0 24px; border-top: 1px solid var(--line); counter-increment: water-stage; }
+.water-process li::before { display: block; margin-bottom: 12px; content: counter(water-stage, decimal-leading-zero); color: var(--water-accent); font: 500 .875rem/1.2 Arial, sans-serif; letter-spacing: .08em; }
+.water-process h4 { font-size: 1rem; font-weight: 400; line-height: 1.45; }
+.water-process h4 small { display: block; margin-top: 5px; color: var(--muted); font: italic .8125rem/1.5 "Songti SC", "SimSun", serif; }
+.water-process li p { margin-top: 12px; color: var(--muted); font-size: 1rem; line-height: 1.7; }
+.water-details { margin-bottom: 44px; }
+.water-details img { aspect-ratio: 16 / 9; object-fit: contain; background: #122030; }
+.water-focus { padding: 28px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.water-focus dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; margin: 24px 0 0; }
+.water-focus dt { margin-bottom: 10px; color: var(--water-accent); font-size: 1rem; }
+.water-focus dd { margin: 0; color: var(--muted); font-size: 1rem; line-height: 1.75; }
+.water-document { margin-top: 28px; }
+.water-document p { max-width: 800px; color: var(--muted); font-size: .8125rem; line-height: 1.8; }
+.water-document .work-link { flex-wrap: wrap; font-size: .875rem; }
+.water-document small { font-size: .75rem; }
+#water-treatment a:focus-visible { outline: 2px solid var(--water-accent); outline-offset: 4px; }
+@media (max-width: 900px) { .water-process { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 720px) {
+  .water-focus dl { grid-template-columns: 1fr; gap: 24px; }
+  .water-overview { margin-top: 24px; }
+}
+@media (max-width: 480px) { .water-process { grid-template-columns: 1fr; } }
