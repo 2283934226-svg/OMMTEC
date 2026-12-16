@@ -1,0 +1,23 @@
+.rm-builds { margin: 0 0 64px; }
+.rm-builds-heading { max-width: 790px; margin-bottom: 26px; }
+.rm-builds-heading > .eyebrow { margin-bottom: 14px; color: var(--accent); }
+.rm-builds-heading h2 { margin-bottom: 18px; }
+.rm-builds h2 small,
+.rm-builds h3 small { display: inline-block; margin-left: .65em; color: var(--muted); font: italic .875rem/1.5 "Songti SC", "SimSun", serif; letter-spacing: .05em; }
+.rm-builds-heading > p:last-child { color: var(--muted); font-size: 1rem; line-height: 1.8; }
+.rm-builds-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 26px; align-items: start; }
+.rm-builds-grid figure { min-width: 0; margin: 0; }
+.rm-builds-grid .rm-builds-wide { grid-column: 1 / -1; }
+.rm-builds-grid a { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #15202b; }
+.rm-builds-grid a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.rm-builds-grid img { display: block; width: 100%; height: auto; }
+.rm-builds-grid figcaption { padding-top: 17px; }
+.rm-builds-grid h3 { margin: 0 0 10px; color: var(--ink); font-size: 1.125rem; font-weight: 400; line-height: 1.5; }
+.rm-builds-grid figcaption p { max-width: 790px; color: var(--muted); font-size: .9375rem; line-height: 1.8; }
+.rm-page .work-page > .rm-builds { animation-delay: .2s; }
+@media (max-width: 720px) {
+  .rm-builds-grid { grid-template-columns: 1fr; gap: 30px; }
+  .rm-builds-grid .rm-builds-wide { grid-column: auto; }
+  .rm-builds h2 small { display: block; margin: 8px 0 0; }
+  .rm-builds { margin-bottom: 45px; }
+}
